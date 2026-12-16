@@ -1,9 +1,21 @@
-export default function employeeList() {
+
+import EmployeeStats from "./employeeStats";
+import EmployeeFilter from "./employeeFilter";
+import EmployeeTable from "./employeeTable"; 
+
+
+export default function EmployeeList() {
     return (
         <div>
-            <div className=" flex justify-between mb-4">
-                <h2 className="text-lg font-semibold">Employee List</h2>
+            <EmployeeFilter />
+            <EmployeeStats />
+            <div className=" my-4">
+                <EmployeeTable />
             </div>
+
+
         </div>
     )
 }
+
+
