@@ -7,7 +7,9 @@ import EmployeeTable from "./employeeTable";
 export default function EmployeeList() {
     return (
         <div>
-            <EmployeeFilter />
+            <div className="p-4">
+                <EmployeeFilter />
+            </div>
             <EmployeeStats />
             <div className=" my-4">
                 <EmployeeTable />

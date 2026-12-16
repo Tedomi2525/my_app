@@ -1,11 +1,14 @@
 import EmployeeToolbar from "./employeeToolbar";
 import EmployeePagination from "./employeePagination";
+import { mockEmployees } from '@/data/employees';
 export default function EmployeeTable() {
     return (
         <div className="w-full overflow-x-auto">
-            <EmployeeToolbar />
-            <table className="w-full text-sm text-left border-d border-gray-200 border-b-4">
-                <thead className="bg-gray-50 text-gray-500">
+            <div className="border-d border-gray-200 border-b-2">
+                <EmployeeToolbar />
+            </div>
+            <table className="w-full text-sm text-left ">
+                <thead className="bg-gray-50 text-gray-500 border-d border-gray-200 border-b-4">
                     <tr>
                         <th className="px-6 py-3 text-black font-medium">STT</th>
                         <th className="px-6 py-3 text-black font-medium">Họ tên</th>
@@ -17,13 +20,23 @@ export default function EmployeeTable() {
                         <th className="px-6 py-3 text-black font-medium">Trạng thái</th>
                     </tr>
                 </thead>
-                {/* <tbody className="bg-white">
-                    <tr className="border-b">
-                        <td className="px-6 py-4">John Doe</td>
-                        <td className="px-6 py-4">Software Engineer</td>
-                        <td className="px-6 py-4">Engineering</td>
-                    </tr>
-                </tbody> */}
+                <tbody>
+                    {mockEmployees.map((emp) => (
+                        <tr 
+                            key={emp.maNhanVien}
+                            className="border-d border-gray-200 border-b-2 bg-white "
+                        >
+                            <td className="px-6 py-3 text-black font-medium">{emp.stt}</td>
+                            <td className="px-6 py-3 text-black font-medium">{emp.hoTen}</td>
+                            <td className="px-6 py-3 text-black font-medium">{emp.maNhanVien}</td>
+                            <td className="px-6 py-3 text-black font-medium">{emp.email}</td>
+                            <td className="px-6 py-3 text-black font-medium">{emp.soDienThoai}</td>
+                            <td className="px-6 py-3 text-black font-medium">{emp.gioiTinh}</td>
+                            <td className="px-6 py-3 text-black font-medium">{emp.phongBan}</td>
+                            <td className="px-6 py-3 text-black font-medium">{emp.trangThai}</td>
+                        </tr>
+                    ))}
+                </tbody>
             </table>
             <EmployeePagination />
         </div>
