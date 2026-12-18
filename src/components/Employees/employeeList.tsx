@@ -14,8 +14,6 @@ export default function EmployeeList() {
             <div className=" my-4">
                 <EmployeeTable />
             </div>
-
-
         </div>
     )
 }

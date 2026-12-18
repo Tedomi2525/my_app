@@ -79,7 +79,7 @@ export const mockEmployees: Employee[] =
     "soDienThoai": "0965432107",
     "gioiTinh": "Nam",
     "phongBan": "Phòng xe tự hành",
-    "trangThai": " Đã nghỉ việc"
+    "trangThai": "Đã nghỉ việc"
   },
   {
     "stt": 8,
@@ -149,7 +149,7 @@ export const mockEmployees: Employee[] =
     "soDienThoai": "0936789014",
     "gioiTinh": "Nữ",
     "phongBan": "Phòng nghiên cứu giải pháp",
-    "trangThai": " Đã nghỉ việc"
+    "trangThai": "Đã nghỉ việc"
   },
   {
     "stt": 15,

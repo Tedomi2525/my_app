@@ -1,9 +1,16 @@
 "use client";
 
 import { useState } from "react";
+interface EmployeeFilterProps {
+    onFilterChange?: (department: string) => void;
+}
 
-export default function EmployeeFilter() {
+export default function EmployeeFilter({onFilterChange}:EmployeeFilterProps) {
     const [select, setSelect] = useState("Tất cả");
+    const handleChange = (value : string) =>{
+        setSelect(value)
+        onFilterChange?.(value) ;
+    };
     return (
         <div className="bg-white rounded-lg w-fit  ">
             <div className="flex items-center ">
@@ -13,8 +20,8 @@ export default function EmployeeFilter() {
                 <select
                     id="filter"
                     value={select}
-                    onChange={(e) => setSelect(e.target.value)}
-                    className=" w-28 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    onChange={(e) => handleChange(e.target.value)}
+                    className=" w-36 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                 >
                     <option value="Tất cả">Tất cả</option>
                     <option value="Phòng dịch vụ">Phòng dịch vụ</option>
