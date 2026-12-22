@@ -1,35 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
+
 interface EmployeeFilterProps {
-    onFilterChange?: (department: string) => void;
+    value: string;
+    onChange: (department: string) => void;
 }
 
-export default function EmployeeFilter({onFilterChange}:EmployeeFilterProps) {
-    const [select, setSelect] = useState("Tất cả");
-    const handleChange = (value : string) =>{
-        setSelect(value)
-        onFilterChange?.(value) ;
-    };
+const DEPARTMENTS = [
+    "Tất cả",
+    "Phòng dịch vụ",
+    "Phòng nghiên cứu giải pháp",
+    "Phòng xe tự hành",
+    "Phòng kinh doanh",
+];
+
+export default function EmployeeFilter({ value, onChange }: EmployeeFilterProps) {
+    const [open, setOpen] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
     return (
-        <div className="bg-white rounded-lg w-fit  ">
-            <div className="flex items-center ">
-                <label htmlFor="filter" className="text-sm font-medium text-gray-700 rounded-lg px-1 py-1">
-                    Phòng ban:
-                </label>
-                <select
-                    id="filter"
-                    value={select}
-                    onChange={(e) => handleChange(e.target.value)}
-                    className=" w-36 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                >
-                    <option value="Tất cả">Tất cả</option>
-                    <option value="Phòng dịch vụ">Phòng dịch vụ</option>
-                    <option value="Phòng nghiên cứu giải pháp">Phòng nghiên cứu giải pháp</option>
-                    <option value="Phòng xe tự hành">Phòng xe tự hành</option>
-                    <option value="Phòng kinh doanh">Phòng kinh doanh</option>
-                </select>
-            </div>
+        <div ref={containerRef} className="relative w-fit">
+            <button
+                type="button"
+                onClick={() => setOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 bg-white border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700 shadow-xs hover:bg-gray-50"
+            >
+                <span>Phòng ban:</span>
+                <span className="font-medium text-gray-900">{value}</span>
+                <ChevronDown size={15} className="text-gray-500 shrink-0" />
+            </button>
+
+            {open && (
+                <ul className="absolute left-0 mt-1 w-max min-w-full bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-20">
+                    {DEPARTMENTS.map((dept) => (
+                        <li key={dept}>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onChange(dept);
+                                    setOpen(false);
+                                }}
+                                className={`w-full text-left px-3 py-1.5 text-sm hover:bg-gray-100 ${
+                                    value === dept ? "bg-gray-100 font-medium text-black" : "text-gray-700"
+                                }`}
+                            >
+                                {dept}
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 }

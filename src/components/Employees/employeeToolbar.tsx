@@ -1,34 +1,30 @@
 "use client";
 
-import {Search, X} from "lucide-react";
-import {useState} from "react";
+import { Search, X } from "lucide-react";
+import { useState } from "react";
+import type { SortOrder } from "./employeeList";
 
-export default function EmployeeToolbar() {
-    const [sort, setSort] = useState("newest");
+interface EmployeeToolbarProps {
+    sort: SortOrder;
+    onSortChange: (sort: SortOrder) => void;
+}
+
+export default function EmployeeToolbar({ sort, onSortChange }: EmployeeToolbarProps) {
     const [showSearch, setShowSearch] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
 
+    const sortBtn = (value: SortOrder) =>
+        `px-4 py-2 rounded-lg ${
+            sort === value ? "bg-[#E5E7EB] text-black" : "bg-white text-gray-700 hover:bg-gray-100"
+        }`;
+
     return (
-        <div className="flex flex-1 min-w-0 w-full items-center justify-between gap-3 bg-white rounded-t-lg ">
-            <div className="flex items-center gap-2 shrink-0 ml-8 p-2">
-                <button 
-                    onClick={() => setSort("newest")}
-                    className={` px-4 py-2 rounded-lg  ${
-                        sort === "newest"
-                             ? "bg-[#E5E7EB] text-black" 
-                             : "bg-white text-gray-700 hover:bg-gray-100"
-                     }`}
-                >
+        <div className="flex flex-wrap items-center justify-between gap-2 w-full bg-white rounded-t-lg p-2">
+            <div className="flex items-center gap-2 ml-0 md:ml-8">
+                <button onClick={() => onSortChange("newest")} className={sortBtn("newest")}>
                     Mới nhất
                 </button>
-                <button 
-                    onClick={() => setSort("oldest")}
-                    className={` px-4 py-2 rounded-lg  ${
-                        sort === "oldest"
-                             ? "bg-[#E5E7EB] text-black" 
-                             : "bg-white text-gray-700 hover:bg-gray-100"
-                     }`}
-                >
+                <button onClick={() => onSortChange("oldest")} className={sortBtn("oldest")}>
                     Cũ nhất
                 </button>
             </div>
@@ -50,5 +46,5 @@ export default function EmployeeToolbar() {
                 </button>
             </div>
         </div>
-        
-    );}
+    );
+}
