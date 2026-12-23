@@ -1,5 +1,10 @@
-const url = process.env.DATABASE_URL || "postgres://employee_app:employee_dev_password@localhost:5432/employee_db";
-
 module.exports = {
-  development: { url, dialect: "postgres", logging: false },
+  development: {
+    username: "employee_app",
+    password: "tedomi25",
+    database: "employee_db",
+    host: "127.0.0.1",
+    port: 5433,
+    dialect: "postgres",
+  },
 };

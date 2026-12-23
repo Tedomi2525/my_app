@@ -31,9 +31,8 @@ export default function AttachmentSection({ values, errors, setField }: Attachme
                 onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
-                className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed py-10 text-center transition-colors ${
-                    dragging ? "border-gray-500 bg-gray-50" : errors.giayTo ? "border-red-400" : "border-gray-300"
-                }`}
+                className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed py-10 text-center transition-colors ${dragging ? "border-gray-500 bg-gray-50" : errors.giayTo ? "border-red-400" : "border-gray-300"
+                    }`}
             >
                 <span className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm">Tải lên</span>
                 <span className="text-xs text-gray-500">PDF, JPG, JPEG, PNG</span>

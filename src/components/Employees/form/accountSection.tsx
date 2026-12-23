@@ -22,7 +22,6 @@ const cardCls = "rounded-xl bg-white p-4 md:p-6";
 export default function AccountSection({ values, errors, setField, mode }: AccountSectionProps) {
     return (
         <div className="space-y-4">
-            {/* Chỉ màn edit mới có trạng thái làm việc */}
             {mode === "edit" && (
                 <section className={cardCls}>
                     <h2 className="mb-4 font-semibold">Trạng thái làm việc</h2>

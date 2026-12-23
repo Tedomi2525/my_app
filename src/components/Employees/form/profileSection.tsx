@@ -37,7 +37,6 @@ export default function ProfileSection({ values, errors, setField, mode }: Profi
         <section className="rounded-xl bg-white p-4 md:p-6">
             <h2 className="mb-4 font-semibold">Hồ sơ nhân viên</h2>
 
-            {/* Avatar */}
             <div className="mb-4 flex items-center gap-3">
                 <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-gray-200">
                     {avatarUrl ? (

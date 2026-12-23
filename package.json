@@ -6,14 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "db:up": "docker compose up -d postgres",
-    "db:down": "docker compose down",
-    "db:migrate": "sequelize-cli db:migrate",
-    "db:rollback": "sequelize-cli db:migrate:undo",
-    "db:seed": "sequelize-cli db:seed:all",
-    "db:seed:undo": "sequelize-cli db:seed:undo:all",
-    "graphql": "postgraphile -P postgraphile/presets/amber -c postgres://employee_app:employee_dev_password@localhost:5432/employee_db -s public -e"
+    "lint": "eslint"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
