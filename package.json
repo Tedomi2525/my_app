@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "graphql": "postgraphile --preset postgraphile/presets/amber -c postgres://employee_app:tedomi25@127.0.0.1:5433/employee_db -s public -w -p 5000"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",
