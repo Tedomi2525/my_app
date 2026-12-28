@@ -51,7 +51,7 @@ export const PHONG_BAN = [
     "Phòng kinh doanh",
 ];
 
-export const VAI_TRO = [];
+export const VAI_TRO = ["Quản trị viên", "Quản lý", "Nhân viên"];
 export const TRANG_THAI = ["Đang làm việc", "Đã nghỉ việc"] as const;
 
 export const ACCEPTED_FILE_TYPES = ["application/pdf", "image/jpeg", "image/png"];

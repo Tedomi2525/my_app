@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return [
+      {
+        source: "/api/graphql",
+        destination: "http://127.0.0.1:5000/graphql",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

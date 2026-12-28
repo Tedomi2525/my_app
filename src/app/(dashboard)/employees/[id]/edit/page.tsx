@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import EmployeeForm from "@/components/Employees/form/employeeForm";
-import { mockEmployees, type Employee } from "@/data/employees";
+import type { Employee } from "@/data/employees";
 import type { EmployeeFormValues } from "@/lib/validators/employee";
+import { fetchEmployeeByCode } from "@/lib/graphql";
 
 function toFormValues(emp: Employee): Partial<EmployeeFormValues> {
     return {
@@ -28,7 +29,7 @@ async function EditEmployeeContent({
     params: Promise<{ id: string }>;
 }) {
     const { id } = await params;
-    const employee = mockEmployees.find((e) => e.maNhanVien === id);
+    const employee = await fetchEmployeeByCode(id);
     if (!employee) notFound();
 
     return <EmployeeForm mode="edit" initialData={toFormValues(employee)} />;

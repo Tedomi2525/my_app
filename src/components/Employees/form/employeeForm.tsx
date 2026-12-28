@@ -15,6 +15,12 @@ import {
     type FormMode,
     type SetField,
 } from "@/lib/validators/employee";
+import {
+    createEmployeeApi,
+    updateEmployeeApi,
+    deleteEmployeeApi,
+} from "@/lib/graphql";
+import { revalidateEmployeesCache } from "@/app/(dashboard)/employees/actions";
 
 interface EmployeeFormProps {
     mode?: FormMode;
@@ -28,33 +34,57 @@ export default function EmployeeForm({ mode = "create", initialData }: EmployeeF
 
     const [values, setValues] = useState<EmployeeFormValues>(startValues);
     const [errors, setErrors] = useState<FormErrors>({});
+    const [submitting, setSubmitting] = useState(false);
+    const [apiError, setApiError] = useState<string | null>(null);
 
     const setField: SetField = (field, value) => {
         setValues((prev) => ({ ...prev, [field]: value }));
         setErrors((prev) => ({ ...prev, [field]: undefined }));
     };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const newErrors = validateEmployee(values);
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
             return;
         }
-        console.log(isEdit ? "Cập nhật" : "Thêm mới", values);
-        router.push("/employees");
+        try {
+            setSubmitting(true);
+            setApiError(null);
+            if (isEdit) {
+                await updateEmployeeApi(values.maNhanVien, values);
+            } else {
+                await createEmployeeApi(values);
+            }
+            await revalidateEmployeesCache();
+            router.push("/employees");
+        } catch (err) {
+            setApiError(err instanceof Error ? err.message : "Đã có lỗi xảy ra");
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     const handleReset = () => {
         setValues(startValues);
         setErrors({});
+        setApiError(null);
     };
 
-    const handleDelete = () => {
+    const handleDelete = async () => {
         if (!window.confirm("Bạn có chắc muốn xoá nhân viên này?")) return;
-
-        console.log("Xoá", values.maNhanVien);
-        router.push("/employees");
+        try {
+            setSubmitting(true);
+            setApiError(null);
+            await deleteEmployeeApi(values.maNhanVien);
+            await revalidateEmployeesCache();
+            router.push("/employees");
+        } catch (err) {
+            setApiError(err instanceof Error ? err.message : "Xoá thất bại");
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -68,6 +98,12 @@ export default function EmployeeForm({ mode = "create", initialData }: EmployeeF
                 </h1>
             </div>
 
+            {apiError && (
+                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-600">
+                    {apiError}
+                </div>
+            )}
+
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                 <div className="space-y-4 lg:col-span-2">
                     <ProfileSection values={values} errors={errors} setField={setField} mode={mode} />
@@ -80,8 +116,9 @@ export default function EmployeeForm({ mode = "create", initialData }: EmployeeF
                 {isEdit ? (
                     <button
                         type="button"
+                        disabled={submitting}
                         onClick={handleDelete}
-                        className="rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700"
+                        className="rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700 disabled:opacity-50"
                     >
                         Xoá bản ghi
                     </button>
@@ -93,8 +130,9 @@ export default function EmployeeForm({ mode = "create", initialData }: EmployeeF
                     {isEdit ? (
                         <button
                             type="button"
+                            disabled={submitting}
                             onClick={handleReset}
-                            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm hover:bg-gray-50"
+                            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50"
                         >
                             Huỷ thay đổi
                         </button>
@@ -108,9 +146,10 @@ export default function EmployeeForm({ mode = "create", initialData }: EmployeeF
                     )}
                     <button
                         type="submit"
-                        className="rounded-lg bg-[#303030] px-4 py-2 text-sm text-white hover:bg-black"
+                        disabled={submitting}
+                        className="rounded-lg bg-[#303030] px-4 py-2 text-sm text-white hover:bg-black disabled:opacity-50"
                     >
-                        {isEdit ? "Cập nhật" : "Thêm mới"}
+                        {submitting ? "Đang lưu..." : isEdit ? "Cập nhật" : "Thêm mới"}
                     </button>
                 </div>
             </div>

@@ -4,12 +4,16 @@ import { useState } from "react";
 import EmployeeStats from "./employeeStats";
 import EmployeeFilter from "./employeeFilter";
 import EmployeeTable from "./employeeTable";
-import { mockEmployees } from "@/data/employees";
+import type { Employee } from "@/data/employees";
 
 export type SortOrder = "newest" | "oldest";
 export const ALL = "Tất cả";
 
-export default function EmployeeList() {
+export default function EmployeeList({
+    initialEmployees,
+}: {
+    initialEmployees: Employee[];
+}) {
     const [department, setDepartment] = useState(ALL);
     const [status, setStatus] = useState(ALL);
     const [sort, setSort] = useState<SortOrder>("newest");
@@ -18,8 +22,8 @@ export default function EmployeeList() {
 
     const byDepartment =
         department === ALL
-            ? mockEmployees
-            : mockEmployees.filter((emp) => emp.phongBan.includes(department));
+            ? initialEmployees
+            : initialEmployees.filter((emp) => emp.phongBan.includes(department));
 
     const byStatus =
         status === ALL ? byDepartment : byDepartment.filter((emp) => emp.trangThai === status);
