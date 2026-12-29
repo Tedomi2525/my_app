@@ -49,3 +49,14 @@ next-env.d.ts
 /backend/logs/
 
 /backend/.git-backup/
+
+# my_app generated files
+/my_app/node_modules/
+/my_app/.next/
+/my_app/out/
+/my_app/build/
+/my_app/coverage/
+/my_app/*.tsbuildinfo
+/my_app/next-env.d.ts
+/my_app/.env*
+
